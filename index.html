@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426"><meta name="description" content="AI Boli - Hindi and English text to speech voice generator">
+<link rel="manifest" href="/manifest.json">
+<title>AI Boli – Voice Studio</title>
+<style>
+:root{--bg:#0d1222;--panel:#171f35;--panel2:#202b46;--text:#f6f7fb;--muted:#aab4cc;--accent:#8b5cf6;--accent2:#22c5b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#28204f 0,#0d1222 48%);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--text);min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:22px 16px 45px}.top{display:flex;align-items:center;gap:13px;margin:8px 0 24px}.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,var(--accent),#ec4899);display:grid;place-items:center;font-size:28px;box-shadow:0 8px 25px #8b5cf655}.brand{font-size:27px;font-weight:850;letter-spacing:.2px}.tag{color:var(--muted);font-size:13px}.badge{margin-left:auto;background:#183c3a;color:#7ce8d9;padding:7px 10px;border-radius:30px;font-size:12px}
+.card{background:linear-gradient(160deg,#1b2540,#151c30);border:1px solid #ffffff12;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 14px 38px #0003}
+h2{font-size:17px;margin:0 0 14px}.label{display:block;color:#c8d0e2;font-size:13px;margin:0 0 8px}
+textarea,select{width:100%;background:#0d1427;color:var(--text);border:1px solid #34405e;border-radius:13px;padding:13px;font:inherit;outline:none}textarea{min-height:180px;resize:vertical;line-height:1.65}textarea:focus,select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}.control{margin-top:14px}.rangehead{display:flex;justify-content:space-between;color:#c8d0e2;font-size:13px;margin-bottom:7px}input[type=range]{width:100%;accent-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:13px;padding:13px 18px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--accent),#6d5dfc);color:white;flex:1;min-width:160px}.secondary{background:#293653;color:white}.download{background:#126b61;color:white;flex:1;min-width:145px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{color:var(--muted);font-size:13px;margin-top:12px;min-height:20px}.player{width:100%;margin-top:16px;display:none}.hint{font-size:12px;color:var(--muted);line-height:1.6}.footer{text-align:center;color:#8f9ab4;font-size:12px;margin-top:22px}.smallbtn{background:none;border:1px solid #465271;color:#d7def0;border-radius:9px;padding:7px 10px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.card{padding:16px}.brand{font-size:23px}.badge{font-size:10px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="logo">🎙️</div><div><div class="brand">AI BOLI</div><div class="tag">आपकी अपनी AI Voice Studio</div></div><div class="badge">हिंदी • English</div></header>
+<section class="card">
+<h2>✍️ अपना टेक्स्ट लिखें</h2>
+<textarea id="text" maxlength="5000" placeholder="यहाँ हिंदी या अंग्रेज़ी में अपनी स्क्रिप्ट लिखें...&#10;&#10;उदाहरण: नमस्कार दोस्तों! आज की मजेदार कहानी में आपका स्वागत है।"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><span class="hint">एक बार में अधिकतम 5,000 अक्षर</span><span class="hint" id="count">0 / 5000</span></div>
+<div class="row">
+<div><label class="label" for="voice">आवाज़ चुनें</label><select id="voice">
+<option value="hi-IN-MadhurNeural">मधुर – हिंदी पुरुष</option><option value="hi-IN-SwaraNeural">स्वरा – हिंदी महिला</option><option value="en-US-GuyNeural">Guy – गहरी पुरुष आवाज (English)</option><option value="en-US-JennyNeural">Jenny – महिला (English)</option><option value="en-IN-PrabhatNeural">प्रभात – भारतीय पुरुष (English)</option><option value="en-IN-NeerjaNeural">नीरजा – भारतीय महिला (English)</option>
+</select></div>
+<div><label class="label" for="style">आवाज़ का उपयोग</label><select id="style"><option value="normal">सामान्य / कहानी</option><option value="comedy">कॉमेडी / कार्टून</option><option value="slow">धीमी कहानी</option><option value="energetic">जोशीली / तेज</option></select></div>
+</div>
+<div class="control"><div class="rangehead"><label for="rate">बोलने की गति</label><span id="rateVal">0%</span></div><input id="rate" type="range" min="-30" max="30" value="0"></div>
+<div class="control"><div class="rangehead"><label for="pitch">आवाज़ का उतार-चढ़ाव (Pitch)</label><span id="pitchVal">0 Hz</span></div><input id="pitch" type="range" min="-20" max="20" value="0"></div>
+<div class="actions"><button class="btn primary" id="generate">✨ आवाज़ बनाएं</button><button class="btn secondary" id="clear">टेक्स्ट साफ़ करें</button></div>
+<div class="status" id="status" role="status">टेक्स्ट लिखें और आवाज़ बनाएं।</div>
+<audio id="player" class="player" controls></audio>
+<div class="actions"><button class="btn download" id="download" disabled>⬇ MP3 डाउनलोड करें</button></div>
+<p class="hint">नोट: AI Boli ऑनलाइन AI voice service का उपयोग करता है। आवाज़ बनाने के लिए इंटरनेट जरूरी है। Adam नाम की ElevenLabs voice शामिल नहीं है; यहाँ उपलब्ध वैकल्पिक आवाज़ें दी गई हैं।</p>
+</section>
+<section class="card"><h2>💡 इस्तेमाल कैसे करें?</h2><p class="hint">1. टेक्स्ट लिखें या पेस्ट करें।<br>2. हिंदी पुरुष/महिला या अन्य आवाज़ चुनें।<br>3. गति और Pitch बदलें।<br>4. “आवाज़ बनाएं” दबाएँ।<br>5. ऑडियो सुनें और MP3 डाउनलोड करें।</p><button class="smallbtn" id="install" hidden>📲 मोबाइल में इंस्टॉल करें</button></section>
+<div class="footer">AI BOLI • Made for creators ❤️</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let audioUrl=null;
+$('text').addEventListener('input',()=>$('count').textContent=$('text').value.length+' / 5000');
+$('rate').oninput=()=>$('rateVal').textContent=$('rate').value+'%';
+$('pitch').oninput=()=>$('pitchVal').textContent=$('pitch').value+' Hz';
+$('style').onchange=()=>{let v=$('style').value;if(v==='slow')$('rate').value=-15;else if(v==='energetic'||v==='comedy')$('rate').value=12;else $('rate').value=0;$('rate').dispatchEvent(new Event('input'));};
+$('clear').onclick=()=>{$('text').value='';$('count').textContent='0 / 5000';$('status').textContent='टेक्स्ट साफ़ कर दिया गया।';$('player').style.display='none';$('download').disabled=true;if(audioUrl)URL.revokeObjectURL(audioUrl);};
+$('generate').onclick=async()=>{let t=$('text').value.trim();if(!t){$('status').textContent='पहले टेक्स्ट लिखें।';return;}
+$('generate').disabled=true;$('download').disabled=true;$('status').textContent='⏳ आपकी आवाज़ तैयार हो रही है...';$('player').style.display='none';
+try{let r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,voice:$('voice').value,rate:+$('rate').value,pitch:+$('pitch').value})});
+if(!r.ok){let e=await r.json();throw Error(e.error||'आवाज़ नहीं बन सकी');}
+let blob=await r.blob();if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);$('player').src=audioUrl;$('player').style.display='block';$('download').disabled=false;$('status').textContent='✅ आपकी आवाज़ तैयार है! अब सुनें या MP3 डाउनलोड करें।';
+}catch(e){$('status').textContent='⚠️ '+e.message+' (इंटरनेट कनेक्शन जाँचें।)';}
+finally{$('generate').disabled=false;}};
+$('download').onclick=()=>{if(!audioUrl)return;let a=document.createElement('a');a.href=audioUrl;a.download='AI-Boli-Voice.mp3';a.click();};
+let deferredPrompt;$('install').hidden=true;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>
