@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101426"><meta name="description" content="AI Boli - Hindi and English text to speech voice generator">
 <link rel="manifest" href="/manifest.json">
-<title>AI Boli 鈥� Voice Studio</title>
+<title>AI Boli – Voice Studio</title>
 <style>
 :root{--bg:#0d1222;--panel:#171f35;--panel2:#202b46;--text:#f6f7fb;--muted:#aab4cc;--accent:#8b5cf6;--accent2:#22c5b5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#28204f 0,#0d1222 48%);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--text);min-height:100vh}
@@ -19,27 +19,27 @@ textarea,select{width:100%;background:#0d1427;color:var(--text);border:1px solid
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="logo">馃帣锔�</div><div><div class="brand">AI BOLI</div><div class="tag">啶嗋お啶曕 啶呧お啶ㄠ AI Voice Studio</div></div><div class="badge">啶灌た啶傕う啷€ 鈥� English</div></header>
+<header class="top"><div class="logo">🎙️</div><div><div class="brand">AI BOLI</div><div class="tag">आपकी अपनी AI Voice Studio</div></div><div class="badge">हिंदी • English</div></header>
 <section class="card">
-<h2>鉁嶏笍 啶呧お啶ㄠぞ 啶熰啶曕啶膏啶� 啶侧た啶栢啶�</h2>
-<textarea id="text" maxlength="5000" placeholder="啶す啶距 啶灌た啶傕う啷€ 啶ぞ 啶呧啶椸啶班啶溹ぜ啷€ 啶啶� 啶呧お啶ㄠ 啶膏啶曕啶班た啶啶� 啶侧た啶栢啶�...&#10;&#10;啶夃う啶距す啶班ぃ: 啶ㄠぎ啶膏啶曕ぞ啶� 啶︵啶膏啶む啶�! 啶嗋 啶曕 啶啷囙う啶距ぐ 啶曕す啶距え啷€ 啶啶� 啶嗋お啶曕ぞ 啶膏啶掂ぞ啶椸い 啶灌啷�"></textarea>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><span class="hint">啶忇 啶ぞ啶� 啶啶� 啶呧ぇ啶苦啶むぎ 5,000 啶呧啷嵿し啶�</span><span class="hint" id="count">0 / 5000</span></div>
+<h2>✍️ अपना टेक्स्ट लिखें</h2>
+<textarea id="text" maxlength="5000" placeholder="यहाँ हिंदी या अंग्रेज़ी में अपनी स्क्रिप्ट लिखें...&#10;&#10;उदाहरण: नमस्कार दोस्तों! आज की मजेदार कहानी में आपका स्वागत है।"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><span class="hint">एक बार में अधिकतम 5,000 अक्षर</span><span class="hint" id="count">0 / 5000</span></div>
 <div class="row">
-<div><label class="label" for="voice">啶嗋さ啶距啶� 啶氞啶ㄠ啶�</label><select id="voice">
-<option value="hi-IN-MadhurNeural">啶ぇ啷佮ぐ 鈥� 啶灌た啶傕う啷€ 啶啶班啶�</option><option value="hi-IN-SwaraNeural">啶膏啶掂ぐ啶� 鈥� 啶灌た啶傕う啷€ 啶す啶苦げ啶�</option><option value="en-US-GuyNeural">Guy 鈥� 啶椸す啶班 啶啶班啶� 啶嗋さ啶距 (English)</option><option value="en-US-JennyNeural">Jenny 鈥� 啶す啶苦げ啶� (English)</option><option value="en-IN-PrabhatNeural">啶啶班き啶距い 鈥� 啶ぞ啶班い啷€啶� 啶啶班啶� (English)</option><option value="en-IN-NeerjaNeural">啶ㄠ啶班啶� 鈥� 啶ぞ啶班い啷€啶� 啶す啶苦げ啶� (English)</option>
+<div><label class="label" for="voice">आवाज़ चुनें</label><select id="voice">
+<option value="hi-IN-MadhurNeural">मधुर – हिंदी पुरुष</option><option value="hi-IN-SwaraNeural">स्वरा – हिंदी महिला</option><option value="en-US-GuyNeural">Guy – गहरी पुरुष आवाज (English)</option><option value="en-US-JennyNeural">Jenny – महिला (English)</option><option value="en-IN-PrabhatNeural">प्रभात – भारतीय पुरुष (English)</option><option value="en-IN-NeerjaNeural">नीरजा – भारतीय महिला (English)</option>
 </select></div>
-<div><label class="label" for="style">啶嗋さ啶距啶� 啶曕ぞ 啶夃お啶啶�</label><select id="style"><option value="normal">啶膏ぞ啶ぞ啶ㄠ啶� / 啶曕す啶距え啷€</option><option value="adam">Adam-啶溹啶膏 啶椸す啶班 啶啶班啶� 啶多啶侧</option><option value="cartoon">Funny Cartoon</option><option value="scientist">Mad Scientist</option><option value="villain">Comedy Villain</option><option value="desi">Desi Funny</option></select></div>
+<div><label class="label" for="style">आवाज़ का उपयोग</label><select id="style"><option value="normal">सामान्य / कहानी</option><option value="adam">Adam-जैसी गहरी पुरुष शैली</option><option value="cartoon">Funny Cartoon</option><option value="scientist">Mad Scientist</option><option value="villain">Comedy Villain</option><option value="desi">Desi Funny</option></select></div>
 </div>
-<div class="control"><div class="rangehead"><label for="rate">啶啶侧え啷� 啶曕 啶椸い啶�</label><span id="rateVal">0%</span></div><input id="rate" type="range" min="-30" max="30" value="0"></div>
-<div class="control"><div class="rangehead"><label for="pitch">啶嗋さ啶距啶� 啶曕ぞ 啶夃い啶距ぐ-啶氞あ啶监ぞ啶� (Pitch)</label><span id="pitchVal">0 Hz</span></div><input id="pitch" type="range" min="-20" max="20" value="0"></div>
-<div class="actions"><button class="btn primary" id="generate">鉁� 啶嗋さ啶距啶� 啶え啶距啶�</button><button class="btn secondary" id="clear">啶熰啶曕啶膏啶� 啶膏ぞ啶ぜ 啶曕ぐ啷囙</button></div>
-<div class="status" id="status" role="status">啶熰啶曕啶膏啶� 啶侧た啶栢啶� 啶斷ぐ 啶嗋さ啶距啶� 啶え啶距啶傕イ</div>
+<div class="control"><div class="rangehead"><label for="rate">बोलने की गति</label><span id="rateVal">0%</span></div><input id="rate" type="range" min="-30" max="30" value="0"></div>
+<div class="control"><div class="rangehead"><label for="pitch">आवाज़ का उतार-चढ़ाव (Pitch)</label><span id="pitchVal">0 Hz</span></div><input id="pitch" type="range" min="-20" max="20" value="0"></div>
+<div class="actions"><button class="btn primary" id="generate">✨ आवाज़ बनाएं</button><button class="btn secondary" id="clear">टेक्स्ट साफ़ करें</button></div>
+<div class="status" id="status" role="status">टेक्स्ट लिखें और आवाज़ बनाएं।</div>
 <audio id="player" class="player" controls></audio>
-<div class="actions"><button class="btn download" id="download" disabled>猬� MP3 啶∴ぞ啶夃え啶侧啶� 啶曕ぐ啷囙</button></div>
-<p class="hint">啶ㄠ啶�: AI Boli 啶戉え啶侧ぞ啶囙え voice service 啶曕ぞ 啶夃お啶啶� 啶曕ぐ啶むぞ 啶灌啷� 啶囙啶熰ぐ啶ㄠ啶� 啶溹ぐ啷傕ぐ啷€ 啶灌啷� 啶 啶膏啶熰ぞ啶囙げ 啶椸い啶� 啶斷ぐ Pitch 啶曕 preset 啶灌啶�; ElevenLabs Adam 啶曕 啶呧じ啶侧 啶嗋さ啶距啶� 啶ぞ voice cloning 啶ㄠす啷€啶� 啶灌啷�</p>
+<div class="actions"><button class="btn download" id="download" disabled>⬇ MP3 डाउनलोड करें</button></div>
+<p class="hint">नोट: AI Boli ऑनलाइन voice service का उपयोग करता है। इंटरनेट जरूरी है। ये स्टाइल गति और Pitch के preset हैं; ElevenLabs Adam की असली आवाज़ या voice cloning नहीं है।</p>
 </section>
-<section class="card"><h2>馃挕 啶囙じ啷嵿い啷囙ぎ啶距げ 啶曕啶膏 啶曕ぐ啷囙?</h2><p class="hint">1. 啶熰啶曕啶膏啶� 啶侧た啶栢啶� 啶ぞ 啶啶膏啶� 啶曕ぐ啷囙啷�<br>2. 啶灌た啶傕う啷€ 啶啶班啶�/啶す啶苦げ啶� 啶ぞ 啶呧え啷嵿く 啶嗋さ啶距啶� 啶氞啶ㄠ啶傕イ<br>3. 啶椸い啶� 啶斷ぐ Pitch 啶う啶侧啶傕イ<br>4. 鈥溹啶掂ぞ啶溹ぜ 啶え啶距啶傗€� 啶︵が啶距啶佮イ<br>5. 啶戉ぁ啶苦く啷� 啶膏啶ㄠ啶� 啶斷ぐ MP3 啶∴ぞ啶夃え啶侧啶� 啶曕ぐ啷囙啷�</p><button class="smallbtn" id="install" hidden>馃摬 啶啶ぞ啶囙げ 啶啶� 啶囙啶膏啶熰啶� 啶曕ぐ啷囙</button></section>
-<div class="footer">AI BOLI 鈥� Made for creators 鉂わ笍</div>
+<section class="card"><h2>💡 इस्तेमाल कैसे करें?</h2><p class="hint">1. टेक्स्ट लिखें या पेस्ट करें।<br>2. हिंदी पुरुष/महिला या अन्य आवाज़ चुनें।<br>3. गति और Pitch बदलें।<br>4. “आवाज़ बनाएं” दबाएँ।<br>5. ऑडियो सुनें और MP3 डाउनलोड करें।</p><button class="smallbtn" id="install" hidden>📲 मोबाइल में इंस्टॉल करें</button></section>
+<div class="footer">AI BOLI • Made for creators ❤️</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);let audioUrl=null;
@@ -63,13 +63,13 @@ $('style').onchange=()=>{
  $('rate').dispatchEvent(new Event('input'));
  $('pitch').dispatchEvent(new Event('input'));
 };
-$('clear').onclick=()=>{$('text').value='';$('count').textContent='0 / 5000';$('status').textContent='啶熰啶曕啶膏啶� 啶膏ぞ啶ぜ 啶曕ぐ 啶︵た啶ぞ 啶椸く啶距イ';$('player').style.display='none';$('download').disabled=true;if(audioUrl)URL.revokeObjectURL(audioUrl);};
-$('generate').onclick=async()=>{let t=$('text').value.trim();if(!t){$('status').textContent='啶す啶侧 啶熰啶曕啶膏啶� 啶侧た啶栢啶傕イ';return;}
-$('generate').disabled=true;$('download').disabled=true;$('status').textContent='鈴� 啶嗋お啶曕 啶嗋さ啶距啶� 啶む啶ぞ啶� 啶灌 啶班す啷€ 啶灌...';$('player').style.display='none';
+$('clear').onclick=()=>{$('text').value='';$('count').textContent='0 / 5000';$('status').textContent='टेक्स्ट साफ़ कर दिया गया।';$('player').style.display='none';$('download').disabled=true;if(audioUrl)URL.revokeObjectURL(audioUrl);};
+$('generate').onclick=async()=>{let t=$('text').value.trim();if(!t){$('status').textContent='पहले टेक्स्ट लिखें।';return;}
+$('generate').disabled=true;$('download').disabled=true;$('status').textContent='⏳ आपकी आवाज़ तैयार हो रही है...';$('player').style.display='none';
 try{let r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,voice:$('voice').value,rate:+$('rate').value,pitch:+$('pitch').value})});
-if(!r.ok){let e=await r.json();throw Error(e.error||'啶嗋さ啶距啶� 啶ㄠす啷€啶� 啶え 啶膏啷€');}
-let blob=await r.blob();if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);$('player').src=audioUrl;$('player').style.display='block';$('download').disabled=false;$('status').textContent='鉁� 啶嗋お啶曕 啶嗋さ啶距啶� 啶む啶ぞ啶� 啶灌! 啶呧が 啶膏啶ㄠ啶� 啶ぞ MP3 啶∴ぞ啶夃え啶侧啶� 啶曕ぐ啷囙啷�';
-}catch(e){$('status').textContent='鈿狅笍 '+e.message+' (啶囙啶熰ぐ啶ㄠ啶� 啶曕え啷囙啷嵿ざ啶� 啶溹ぞ啶佮啷囙啷�)';}
+if(!r.ok){let e=await r.json();throw Error(e.error||'आवाज़ नहीं बन सकी');}
+let blob=await r.blob();if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);$('player').src=audioUrl;$('player').style.display='block';$('download').disabled=false;$('status').textContent='✅ आपकी आवाज़ तैयार है! अब सुनें या MP3 डाउनलोड करें।';
+}catch(e){$('status').textContent='⚠️ '+e.message+' (इंटरनेट कनेक्शन जाँचें।)';}
 finally{$('generate').disabled=false;}};
 $('download').onclick=()=>{if(!audioUrl)return;let a=document.createElement('a');a.href=audioUrl;a.download='AI-Boli-Voice.mp3';a.click();};
 let deferredPrompt;$('install').hidden=true;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}};
