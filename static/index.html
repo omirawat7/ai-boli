@@ -26,7 +26,7 @@ textarea,select{width:100%;background:#0d1427;color:var(--text);border:1px solid
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><span class="hint">एक बार में अधिकतम 5,000 अक्षर</span><span class="hint" id="count">0 / 5000</span></div>
 <div class="row">
 <div><label class="label" for="voice">आवाज़ चुनें</label><select id="voice">
-<option value="hi-IN-MadhurNeural">मधुर – हिंदी पुरुष</option><option value="hi-IN-SwaraNeural">स्वरा – हिंदी महिला</option><option value="en-US-GuyNeural">Guy – गहरी पुरुष आवाज (English)</option><option value="en-US-JennyNeural">Jenny – महिला (English)</option><option value="en-IN-PrabhatNeural">प्रभात – भारतीय पुरुष (English)</option><option value="en-IN-NeerjaNeural">नीरजा – भारतीय महिला (English)</option>
+<option value="hi-IN-MadhurNeural">मधुर – हिंदी पुरुष</option><option value="hi-IN-PowerMotivational">🔥 Power Motivational – दमदार हिंदी पुरुष</option><option value="hi-IN-SwaraNeural">स्वरा – हिंदी महिला</option><option value="en-US-GuyNeural">Guy – गहरी पुरुष आवाज (English)</option><option value="en-US-JennyNeural">Jenny – महिला (English)</option><option value="en-IN-PrabhatNeural">प्रभात – भारतीय पुरुष (English)</option><option value="en-IN-NeerjaNeural">नीरजा – भारतीय महिला (English)</option>
 </select></div>
 <div><label class="label" for="style">आवाज़ का उपयोग</label><select id="style"><option value="normal">सामान्य / कहानी</option><option value="adam">Adam-जैसी गहरी पुरुष शैली</option><option value="cartoon">Funny Cartoon</option><option value="scientist">Mad Scientist</option><option value="villain">Comedy Villain</option><option value="desi">Desi Funny</option></select></div>
 </div>
@@ -36,7 +36,7 @@ textarea,select{width:100%;background:#0d1427;color:var(--text);border:1px solid
 <div class="status" id="status" role="status">टेक्स्ट लिखें और आवाज़ बनाएं।</div>
 <audio id="player" class="player" controls></audio>
 <div class="actions"><button class="btn download" id="download" disabled>⬇ MP3 डाउनलोड करें</button></div>
-<p class="hint">नोट: AI Boli ऑनलाइन voice service का उपयोग करता है। इंटरनेट जरूरी है। ये स्टाइल गति और Pitch के preset हैं; ElevenLabs Adam की असली आवाज़ या voice cloning नहीं है।</p>
+<p class="hint">Power Motivational: दमदार, धीमी और गहरी हिंदी पुरुष प्रस्तुति। यह सामान्य हिंदी पुरुष Neural Voice की अलग delivery setting है, किसी वास्तविक व्यक्ति की voice clone नहीं। इंटरनेट जरूरी है। ये स्टाइल गति और Pitch के preset हैं; ElevenLabs Adam की असली आवाज़ या voice cloning नहीं है।</p>
 </section>
 <section class="card"><h2>💡 इस्तेमाल कैसे करें?</h2><p class="hint">1. टेक्स्ट लिखें या पेस्ट करें।<br>2. हिंदी पुरुष/महिला या अन्य आवाज़ चुनें।<br>3. गति और Pitch बदलें।<br>4. “आवाज़ बनाएं” दबाएँ।<br>5. ऑडियो सुनें और MP3 डाउनलोड करें।</p><button class="smallbtn" id="install" hidden>📲 मोबाइल में इंस्टॉल करें</button></section>
 <div class="footer">AI BOLI • Made for creators ❤️</div>
@@ -46,6 +46,8 @@ const $=id=>document.getElementById(id);let audioUrl=null;
 $('text').addEventListener('input',()=>$('count').textContent=$('text').value.length+' / 5000');
 $('rate').oninput=()=>$('rateVal').textContent=$('rate').value+'%';
 $('pitch').oninput=()=>$('pitchVal').textContent=$('pitch').value+' Hz';
+// Power Motivational uses a standard Hindi male neural voice with a lower, slower delivery.
+$('voice').addEventListener('change',()=>{if($('voice').value==='hi-IN-PowerMotivational'){ $('rate').value=-10; $('pitch').value=-9; $('rate').dispatchEvent(new Event('input')); $('pitch').dispatchEvent(new Event('input')); }});
 $('style').onchange=()=>{
  let v=$('style').value;
  const presets={
