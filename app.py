@@ -8,6 +8,7 @@ app = Flask(__name__, static_folder="static")
 
 VOICES = [
     {"id": "hi-IN-MadhurNeural", "name": "मधुर (पुरुष)", "lang": "Hindi", "gender": "Male", "style": "कहानी / सामान्य"},
+    {"id": "hi-IN-PowerMotivational", "name": "Power Motivational (दमदार हिंदी पुरुष)", "lang": "Hindi", "gender": "Male", "style": "धीमी, गहरी प्रेरक प्रस्तुति"},
     {"id": "hi-IN-SwaraNeural", "name": "स्वरा (महिला)", "lang": "Hindi", "gender": "Female", "style": "कहानी / सामान्य"},
     {"id": "en-US-GuyNeural", "name": "Guy (पुरुष)", "lang": "English", "gender": "Male", "style": "गहरी पुरुष आवाज"},
     {"id": "en-US-JennyNeural", "name": "Jenny (महिला)", "lang": "English", "gender": "Female", "style": "सामान्य"},
@@ -45,6 +46,9 @@ def tts():
     allowed = {v["id"] for v in VOICES}
     if voice not in allowed:
         return jsonify({"error": "चुनी गई आवाज उपलब्ध नहीं है।"}), 400
+    # Power Motivational is a delivery preset, not a cloned real-person voice.
+    if voice == "hi-IN-PowerMotivational":
+        voice = "hi-IN-MadhurNeural"
     rate = max(-50, min(50, rate))
     pitch = max(-50, min(50, pitch))
     async def make_audio():
